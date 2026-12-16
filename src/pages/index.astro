@@ -101,6 +101,24 @@ import '../styles/global.css';
             </a>
           </div>
 
+          <script is:inline>
+            (() => {
+              const downloads = document.getElementById('downloads');
+              const platform = navigator.userAgentData?.platform || navigator.userAgent;
+              // Android user agents typically include Linux as well.
+              let selector;
+              if (/\bAndroid\b/i.test(platform)) selector = '[data-platform="play"]';
+              else if (/\bLinux\b/i.test(platform)) selector = '[data-download^="linux-"]';
+              else return; // Windows is already first in the default layout.
+
+              const matches = downloads.querySelectorAll(selector);
+              if (!matches.length) return;
+              downloads.querySelector('.primary')?.classList.remove('primary');
+              downloads.prepend(...matches);
+              matches[0].classList.add('primary');
+            })();
+          </script>
+
           <p class="release-line"><span data-i18n="latest">最新版本</span> <a id="release-link" href="https://github.com/umeow0716/qaq-app/releases/latest">GitHub Releases</a></p>
         </div>
       </section>
