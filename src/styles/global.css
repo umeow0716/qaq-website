@@ -339,6 +339,11 @@ html[data-theme='dark'] .hero-mark {
   gap: 10px;
 }
 
+.apple-downloads {
+  display: flex;
+  gap: inherit;
+}
+
 .download-button {
   min-height: 54px;
   padding: 9px 16px;
@@ -431,6 +436,8 @@ html[data-theme='dark'] .hero-mark {
   .kicker { font-size: 12px; margin-bottom: 10px; }
   .hero h1 { font-size: 40px; letter-spacing: -0.05em; }
   .downloads { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+  .apple-downloads { display: grid; grid-column: 1 / -1; grid-template-columns: inherit; }
+  .downloads > [data-platform="play"] { grid-column: 1 / -1; }
   .download-button { width: 100%; justify-content: flex-start; }
 }
 
