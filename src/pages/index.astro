@@ -99,9 +99,13 @@ import '../styles/global.css';
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.1 1c.1 1.4-.5 2.8-1.3 3.7-.9 1-2.2 1.8-3.6 1.7-.2-1.3.5-2.7 1.3-3.6.9-1 2.4-1.7 3.6-1.8ZM21 16.6c-.5 1.5-1.2 2.8-2.1 4-1 1.4-2 2.5-3.5 2.4-1.3 0-1.8-.8-3.5-.8s-2.3.8-3.6.8c-1.4 0-2.5-1.3-3.5-2.7C2 16.3 1 10.7 4.5 7.9c1.7-1.4 3.7-1.6 5.6-.9l1.9.6c1 0 2.4-1.1 4.4-1.1 1.8 0 3.3.8 4.3 2.2-3.6 2.1-3.4 6.4.3 7.9Z"/></svg>
               <span class="button-copy"><span class="button-title">macOS</span><span class="button-meta">Universal</span></span>
             </a>
-            <a class="download-button" data-platform="play" href="https://play.google.com/store/apps/details?id=dev.umeow.qaq" target="_blank" rel="noreferrer">
+            <a class="download-button" data-platform="play" href="https://play.google.com/store/apps/details?id=dev.umeow.qaq&hl=zh-TW" target="_blank" rel="noreferrer">
               <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="m3.7 2.75 10.07 9.2-10.05 9.28A2.1 2.1 0 0 1 3 19.64V4.34c0-.63.26-1.2.7-1.59Zm11.3 10.3 2.66 2.43-10.5 5.94L15 13.05Zm3.85-3.5 1.54.87c.81.46.81 1.63 0 2.09l-1.52.86-2.63-2.4 2.61-2.42ZM7.2 2.57l10.47 5.91L15 10.93 7.2 2.57Z"/></svg>
               <span class="button-copy"><span class="button-title">Google Play</span><span class="button-meta">Android</span></span>
+            </a>
+            <a class="download-button" data-platform="ios" href="https://apps.apple.com/tw/app/id6847932126" target="_blank" rel="noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.7 1c.1 1.4-.5 2.8-1.4 3.8-.8.9-2.1 1.6-3.4 1.5-.2-1.3.5-2.8 1.3-3.7C14 1.7 15.5 1 16.7 1ZM21 17.1c-.5 1.5-1.2 2.8-2.1 4-1 1.4-1.9 2.1-3.4 1.8-1-.2-1.7-.8-3.2-.8-1.4 0-2.4.8-3.6.9-1.3.1-2.3-.9-3.2-2.2C2.7 17 1.6 11.2 4.6 8.2c1.1-1.1 2.5-1.7 4-1.7 1.4 0 2.7.9 3.6.9 1 0 2.5-1.1 4.2-1 1.8.1 3.2.8 4.2 2.2-3.7 2.2-3.5 6.9.4 8.5Z"/></svg>
+              <span class="button-copy"><span class="button-title">App Store</span><span class="button-meta">iOS</span></span>
             </a>
           </div>
 
@@ -112,6 +116,8 @@ import '../styles/global.css';
               // Android user agents typically include Linux as well.
               let selector;
               if (/\bAndroid\b/i.test(platform)) selector = '[data-platform="play"]';
+              else if (/\b(iOS|iPhone|iPad|iPod)\b/i.test(platform) ||
+                (/Macintosh|macOS/i.test(platform) && navigator.maxTouchPoints > 1)) selector = '[data-platform="ios"]';
               else if (/\bLinux\b/i.test(platform)) selector = '[data-download^="linux-"]';
               else if (/\b(macOS|Macintosh)\b/i.test(platform) && !(navigator.maxTouchPoints > 1)) {
                 // iPadOS can present a desktop Macintosh user agent.
@@ -199,7 +205,7 @@ import '../styles/global.css';
             <p class="story-eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span><span data-i18n="platformEyebrow">跨平台支援</span></p>
             <h2 id="platform-title"><span data-i18n="platformHeadingA">手機、電腦，</span><span class="heading-accent" data-i18n="platformHeadingB">都可以很 QAQ。</span></h2>
             <p class="story-description" data-i18n="platformDescription">Android、Windows、macOS 與 Linux 都有對應的使用方式。從書桌前到通勤路上，熟悉的校園資訊隨手可得。</p>
-            <p class="story-footnote" data-i18n="platformFootnote">專案亦支援 iOS / iPadOS；公開下載選項請以實際發行版本為準。</p>
+            <p class="story-footnote" data-i18n="platformFootnote">iPhone 和 iPad 可從 App Store 下載 QAQ。</p>
             <a class="text-link" href="#downloads"><span data-i18n="platformAction">查看下載選項</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
           </div>
         </div>
@@ -298,7 +304,7 @@ import '../styles/global.css';
           platformHeadingA: "手機、電腦，",
           platformHeadingB: "都可以很 QAQ。",
           platformDescription: "Android、Windows、macOS 與 Linux 都有對應的使用方式。從書桌前到通勤路上，熟悉的校園資訊隨手可得。",
-          platformFootnote: "專案亦支援 iOS / iPadOS；公開下載選項請以實際發行版本為準。",
+          platformFootnote: "iPhone 和 iPad 可從 App Store 下載 QAQ。",
           platformAction: "查看下載選項",
           vpnEyebrow: "i 學園 · 實驗性功能",
           vpnHeadingA: "人在校外，",
@@ -349,7 +355,7 @@ import '../styles/global.css';
           platformHeadingA: "Phone or desktop,",
           platformHeadingB: "it still feels like QAQ.",
           platformDescription: "Use QAQ on Android, Windows, macOS, and Linux. From your desk to the way to class, the campus information you need stays close.",
-          platformFootnote: "The project also supports iOS / iPadOS. Public downloads depend on the available releases.",
+          platformFootnote: "Download QAQ for iPhone and iPad from the App Store.",
           platformAction: "See download options",
           vpnEyebrow: "iStudy · Experimental",
           vpnHeadingA: "Off campus?",
@@ -385,7 +391,13 @@ import '../styles/global.css';
       const themeMeta = document.querySelector('meta[name="theme-color"]');
       const releaseLink = document.querySelector('#release-link');
       const releaseFallback = 'https://github.com/umeow0716/qaq-app/releases/latest';
-      let language = localStorage.getItem('qaq-language') === 'en' ? 'en' : 'zh-Hant';
+      const appStore = document.querySelector('[data-platform="ios"]');
+      const googlePlay = document.querySelector('[data-platform="play"]');
+      const savedLanguage = localStorage.getItem('qaq-language');
+      const preferred = (navigator.languages || [navigator.language]).find((tag) => /^(en|zh)(-|$)/i.test(tag));
+      let language = savedLanguage === 'en' || savedLanguage === 'zh-Hant'
+        ? savedLanguage
+        : preferred?.toLowerCase().startsWith('en') ? 'en' : 'zh-Hant';
 
       const updateThemeLabel = () => {
         const dark = root.dataset.theme === 'dark';
@@ -395,7 +407,10 @@ import '../styles/global.css';
       const applyLanguage = (next) => {
         language = next;
         root.lang = next;
-        localStorage.setItem('qaq-language', next);
+        appStore.search = next === 'en' ? '?l=en-GB' : '';
+        const playUrl = new URL(googlePlay.href);
+        playUrl.searchParams.set('hl', next === 'en' ? 'en' : 'zh-TW');
+        googlePlay.href = playUrl.href;
         document.querySelectorAll('[data-i18n]').forEach((node) => {
           const key = node.dataset.i18n;
           if (key && translations[next][key]) node.textContent = translations[next][key];
@@ -411,7 +426,10 @@ import '../styles/global.css';
         updateThemeLabel();
       };
 
-      languageButton?.addEventListener('click', () => applyLanguage(language === 'zh-Hant' ? 'en' : 'zh-Hant'));
+      languageButton?.addEventListener('click', () => {
+        applyLanguage(language === 'zh-Hant' ? 'en' : 'zh-Hant');
+        localStorage.setItem('qaq-language', language);
+      });
       const themeChoices = document.querySelectorAll('[data-set-theme]');
       const setTheme = (next) => {
         root.dataset.theme = next;
